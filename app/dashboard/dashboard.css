@@ -535,7 +535,8 @@
 .gl-pax button { width: 26px; height: 26px; border: 0; background: none; font-size: 15px; line-height: 1; color: var(--db-brand); cursor: pointer; }
 .gl-pax button:hover:not(:disabled) { background: #f3eee6; }
 .gl-pax button:disabled { color: #d6cec4; cursor: default; }
-.gl-pax b { min-width: 22px; text-align: center; font: 600 13px var(--font-body); font-variant-numeric: tabular-nums; }
+.gl-pax input { width: 28px; min-width: 22px; padding: 0; border: 0; background: none; text-align: center; font: 600 13px var(--font-body); font-variant-numeric: tabular-nums; color: inherit; }
+.gl-pax input:focus { outline: none; background: #f3eee6; }
 .gl-add .gl-pax button { width: 32px; height: 32px; }
 .gl-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .gl-tab { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 1px solid var(--db-line); border-radius: 8px; background: #fff; font: 13px var(--font-body); color: var(--db-soft); cursor: pointer; white-space: nowrap; }
@@ -758,7 +759,8 @@
 .db-modal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .db-modal-row .gl-pax { align-self: flex-start; }
 .db-modal-row .gl-pax button { width: 34px; height: 34px; font-size: 18px; }
-.db-modal-row .gl-pax b { min-width: 30px; text-align: center; }
+.db-modal-wrap .db-field .gl-pax input { width: 36px; height: 34px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.db-modal-row .gl-pax input:focus { background: #f3eee6; box-shadow: none; }
 .db-field.is-off .db-label { opacity: .6; }
 .db-modal-na { font-size: .88rem; color: #a0948a; padding: 6px 0; }
 

@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { slugify, type CustomRole, type GuestEntry, type Invite } from "@/lib/wedding";
 import { slotOf } from "@/lib/entourage";
 import { Icon } from "./icons";
@@ -16,10 +16,20 @@ function parseLines(text: string): GuestEntry[] {
 }
 
 export function Pax({ value, onChange, label }: { value: number; onChange: (n: number) => void; label: string }) {
+  // the typed text is kept locally so the field can be cleared mid-edit; it's clamped to 1–20 on blur
+  const [text, setText] = useState(String(value));
+  useEffect(() => { setText(String(value)); }, [value]);
+  const type = (raw: string) => {
+    const digits = raw.replace(/\D/g, "").slice(0, 2);
+    setText(digits);
+    if (digits && Number(digits) >= 1) onChange(clampPax(digits));
+  };
   return (
     <span className="gl-pax" role="group" aria-label={label}>
       <button type="button" onClick={() => onChange(clampPax(value - 1))} disabled={value <= 1} aria-label="One less">−</button>
-      <b>{value}</b>
+      <input type="text" inputMode="numeric" pattern="[0-9]*" aria-label={label} value={text}
+        onChange={(e) => type(e.target.value)} onFocus={(e) => e.target.select()}
+        onBlur={() => { const n = clampPax(text); setText(String(n)); if (n !== value) onChange(n); }} />
       <button type="button" onClick={() => onChange(clampPax(value + 1))} disabled={value >= 20} aria-label="One more">+</button>
     </span>
   );

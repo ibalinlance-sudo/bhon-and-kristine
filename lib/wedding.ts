@@ -5,60 +5,60 @@ import type { CustomFont, FontRole, Sizes } from "./theme";
 // ─────────────────────────────────────────────────────────────
 
 export const defaultWedding = {
-  // The couple's lettering reads "Ivanne and Claudine": the site shows the groom first.
-  groom: "Ivanne",
-  bride: "Claudine",
-  groomFull: "Ivanne Biason",
-  brideFull: "Claudine Tamayo",
-  monogram: ["I", "C"] as [string, string],
-  monogramImage: "/monogram/monogram-web.png", // shape-only PNG used as a CSS mask (made from monogram.webp)
-  // the couple's names as lettering (loader, envelope card, hero); "" = typed names instead (made from CoupleName.png)
+  // The couple's lettering reads "Bhon and Kristine": the site shows the groom first.
+  groom: "Bhon",
+  bride: "Kristine",
+  groomFull: "Bhon Sapuay",
+  brideFull: "Kristine Tiamzon",
+  monogram: ["B", "H"] as [string, string],
+  monogramImage: "/monogram/monogram-web.png", // shape-only PNG used as a CSS mask (made from monogram.png)
+  // the couple's names as lettering (loader, envelope card, hero); "" = typed names instead (made from coupleName.png)
   nameImage: "/monogram/couple-name.webp",
-  // white lettering for the dark loading screen and the hero photo (made from CoupleName.png); "" = nameImage
+  // ivory lettering for the dark loading screen and the hero photo (made from coupleName.png); "" = nameImage
   nameImageLight: "/monogram/couple-name-light.webp",
-  hashtag: "#IvAndClaudineWedding", // the couple's wedding hashtag ("" hides it)
+  hashtag: "", // the couple's wedding hashtag ("" hides it)
 
-  // ISO date with Philippine timezone offset (+08:00) — ceremony at 9:00 AM, reception from 12:00 NN
-  dateISO: "2027-03-20T09:00:00+08:00",
-  dateLabel: "March 20, 2027",
-  endISO: "2027-03-20T15:30:00+08:00", // after the send-off (for search engines' event listing)
+  // ISO date with Philippine timezone offset (+08:00) — ceremony at 4:30 PM, reception to follow at the same venue
+  dateISO: "2027-01-09T16:30:00+08:00",
+  dateLabel: "January 9, 2027",
+  endISO: "2027-01-09T22:00:00+08:00", // end of the reception (for search engines' event listing)
 
   meta: {
-    title: "Ivanne & Claudine · March 20, 2027 · Wedding Invitation",
-    description: "Together with their families, Ivanne & Claudine joyfully invite you to celebrate their wedding on Saturday, March 20, 2027 — ceremony at 9:00 AM at the Metropolitan Cathedral Parish of St. John the Evangelist, Dagupan City, and reception at 12:00 PM at The Village Royale, Calasiao, Pangasinan. Open your invitation and kindly RSVP by February 20, 2027.",
+    title: "Bhon & Kristine · January 9, 2027 · Wedding Invitation",
+    description: "Together with their families, Bhon & Kristine joyfully invite you to celebrate their wedding on Saturday, January 9, 2027 at 4:30 PM — ceremony and reception at Casa Alva, San Jose, Tarlac City. Open your invitation and kindly RSVP by December 26, 2026.",
     // link preview shown in Messenger, Viber, WhatsApp, iMessage… (og/LinkPreview.png)
     image: "/og/LinkPreview.png",
-    imageWidth: 1734, // the real size of the picture above, sent with the preview so apps can lay it out before loading it
-    imageHeight: 907,
+    imageWidth: 1731, // the real size of the picture above, sent with the preview so apps can lay it out before loading it
+    imageHeight: 908,
   },
 
   // Background music (loops after the envelope opens)
-  music: "/audio/Goodness%20Of%20God%20X%20Oceans%20X%20Gratitude%20(Wedding%20Entrance%20version).mp3",
+  music: "/audio/Libu%20Libong%20Buwan%20(Uuwian)%20-%20Kyle%20Raphael%20(Lyrics).mp3",
 
-  // Ceremony at the cathedral, reception at The Village Royale (components/Venues.tsx shows them as two venues).
+  // Ceremony and reception are both at Casa Alva: components/Venues.tsx shows them as one "Ceremony & Reception" card.
   ceremony: {
     label: "Ceremony",
-    name: "Metropolitan Cathedral Parish of St. John the Evangelist",
-    address: "Burgos St, Downtown District, Dagupan City, Pangasinan",
-    time: "9:00 AM",
+    name: "Casa Alva",
+    address: "San Jose, Tarlac City, Tarlac",
+    time: "4:30 PM",
     image: "ceremony",
-    images: ["/images/details/ceremony.webp", "/images/details/ceremony%20(2).webp"] as string[],
-    mapUrl: "https://maps.app.goo.gl/gyVBV2CdvQ4KgAC87",
+    images: ["/images/details/details_1.webp", "/images/details/details_2.webp", "/images/details/details_3.webp"] as string[],
+    mapUrl: "https://maps.app.goo.gl/8G1eigPfiSAQ6KFCA",
   },
   reception: {
     label: "Reception",
-    name: "The Village Royale",
-    address: "Bued, Calasiao, Pangasinan, Philippines",
-    time: "12:00 PM",
+    name: "Casa Alva",
+    address: "San Jose, Tarlac City, Tarlac",
+    time: "To follow",
     image: "reception",
-    images: ["/images/details/reception%20(1).webp", "/images/details/reception%20(2).webp"] as string[],
-    mapUrl: "https://maps.app.goo.gl/DqfzZCzJHT76Z1vh8",
+    images: [] as string[],
+    mapUrl: "https://maps.app.goo.gl/8G1eigPfiSAQ6KFCA",
   },
 
   // Save the Date film (YouTube), shown right after the calendar. Paste any YouTube link in the dashboard.
   // thumbnail: picture shown before playing (empty = YouTube's own thumbnail)
   video: {
-    url: "https://youtu.be/gUJPvmIW-xE", // "" hides the section
+    url: "", // "" hides the section
     thumbnail: "/images/landscape/couples%20(4).webp",
     eyebrow: "A little film for you",
     title: "Save the Date",
@@ -67,31 +67,28 @@ export const defaultWedding = {
   // Love story timeline (after the video). Each chapter: when, title, text and a photo. Edit in the dashboard.
   loveStory: {
     eyebrow: "Our love story",
-    title: "Guided by His Grace",
-    intro: "“This is the day the Lord has made; let us rejoice and be glad in it.” — Psalm 118:24",
+    title: "From Miles to Forever",
+    intro: "This is our story. Not a perfect love story, but a love that stayed, grew, and never gave up.",
     chapters: [
-      { when: "July 5, 2021", title: "A Meeting in the Lobby", image: "/images/portrait/couples%20(10).webp",
-        text: "We first met on July 5, 2021, in the lobby of a building. He was there as her financial advisor — neither of us knew that a simple appointment would be the beginning of something far greater than either of us had planned." },
-      { when: "In His time", title: "Patience & Faith", image: "/images/portrait/couples%20(12).webp",
-        text: "What began as conversations about the future slowly became a friendship, and the friendship became something more. We learned to wait, to pray, and to trust that God was writing our story. “I am the Lord; in its time I will do this swiftly.” — Isaiah 60:22" },
-      { when: "June 1, 2022", title: "Officially Us", image: "/images/portrait/couples%20(15).webp",
-        text: "On June 1, 2022, we officially began our relationship — a journey guided by God, held together by faith, patience and grace, through every season since." },
-      { when: "March 20, 2027", title: "Forever Begins", image: "/images/portrait/couples%20(18).webp",
-        text: "“I have found the one whom my soul loves.” — Song of Solomon 3:4. On March 20, 2027, before God, our families and our dearest friends, we will say “I do” — and we would love for you to be there." },
+      { when: "High School", title: "Where It Began", image: "/images/portrait/couples%20(10).webp",
+        text: "Our love story began when we were young, back in high school, when we never imagined that the person who once made our hearts flutter would eventually become the person we would spend our lives with." },
+      { when: "Miles Apart", title: "A Long-Distance Love", image: "/images/portrait/couples%20(12).webp",
+        text: "Ours was never an easy journey. From the very beginning, we faced the challenges of a long-distance relationship. There were miles between us, days when we wished we could be together, and moments when all we had were phone calls, messages, and the promise that distance would never change what we had." },
+      { when: "Through the Years", title: "Choosing Each Other", image: "/images/portrait/couples%20(15).webp",
+        text: "Through the years, we learned that love is not simply about being together every day. It is about trust, patience, understanding, sacrifice, and choosing one another even when things are difficult. We grew together, faced challenges together, celebrated milestones, and held on to the dreams we once shared as young lovers." },
+      { when: "Almost Six Years", title: "A Beautiful New Page", image: "/images/portrait/couples%20(18).webp",
+        text: "And now, after almost six years of loving each other, we are finally turning another beautiful page in our story. From high school sweethearts to long-distance lovers, from countless goodbyes to a lifetime of togetherness, our journey has led us here." },
+      { when: "January 9, 2027", title: "Forever Begins", image: "/images/portrait/couples%20(22).webp",
+        text: "On January 9, 2027, we will no longer count the miles between us. Instead, we will begin counting the beautiful days of our forever." },
     ] as StoryChapter[],
   },
 
   // Order of the day (edit times in the dashboard)
   schedule: [
-    { time: "8:00 AM", label: "Entourage Assembly", place: "Metropolitan Cathedral Parish of St. John the Evangelist" },
-    { time: "8:30 AM", label: "Guest Arrival", place: "Metropolitan Cathedral Parish of St. John the Evangelist", note: "Kindly be seated 30 minutes before the ceremony" },
-    { time: "9:00 AM", label: "Wedding Ceremony", place: "Metropolitan Cathedral Parish of St. John the Evangelist" },
-    { time: "10:30 AM", label: "Photo Session" },
-    { time: "12:00 PM", label: "Program Proper", place: "The Village Royale", icon: "program" },
-    { time: "12:30 PM", label: "Wedding Lunch", place: "The Village Royale" },
-    { time: "1:30 PM", label: "Cake Cutting" },
-    { time: "2:00 PM", label: "First Dance & Party" },
-    { time: "3:00 PM", label: "Send-Off" },
+    { time: "4:00 PM", label: "Guest Arrival", place: "Casa Alva", note: "Kindly be seated 30 minutes before the ceremony" },
+    { time: "4:30 PM", label: "Wedding Ceremony", place: "Casa Alva" },
+    { time: "5:30 PM", label: "Photo Session" },
+    { time: "6:30 PM", label: "Reception", place: "Casa Alva", icon: "program" },
   ] as { time: string; label: string; place?: string; note?: string; icon?: string }[], // place = location; icon: picked from the label (lib/timeline.ts), or name one
 
   // Where to Stay: recommended hotels for out-of-town guests (the section hides itself when the list is empty)
@@ -107,51 +104,51 @@ export const defaultWedding = {
   // "Explore": sights near the ceremony and reception, for guests staying a day or two.
   explore: {
     eyebrow: "While You’re in Town",
-    title: "Explore Pangasinan",
-    intro: "Staying a little longer? Here are a few places we love near the cathedral and the reception.",
+    title: "Explore Tarlac",
+    intro: "Staying a little longer? Here are a few places we love near Casa Alva.",
     spots: [] as Spot[],
   },
 
-  // Color motif: warm browns and blush
+  // Color motif: Champagne & Terracotta
   motif: [
-    { name: "Deep Cocoa", hex: "#835643" },
-    { name: "Terracotta", hex: "#C48C73" },
-    { name: "Beige Taupe", hex: "#CBAFA1" },
-    { name: "Dusty Blush", hex: "#E3CAC5" },
-    { name: "Warm Ivory", hex: "#F2E9E2" },
+    { name: "Burnt Terracotta", hex: "#B65F3D" },
+    { name: "Clay Rose", hex: "#D18A68" },
+    { name: "Soft Champagne", hex: "#E8D2B8" },
+    { name: "Ivory Cream", hex: "#F5EBDD" },
+    { name: "Antique Bronze", hex: "#A77B54" },
   ],
 
   dressCode: {
-    subtitle: "Deep Cocoa · Terracotta · Dusty Blush", // under the title (the motif's name); "" = none
-    guideImage: "/images/details/guest.webp", // attire illustration under the banner; "" = none
+    subtitle: "Champagne & Terracotta", // under the title (the motif's name); "" = none
+    guideImage: "/images/details/guest-attire.webp", // attire illustration under the banner (made from guestAttire.png); "" = none
     showGuide: true,
-    kind: "Strictly Formal", // heading above the color circles; "" = none
+    kind: "Formal Attire", // heading above the color circles; "" = none
     showMotif: true, // the color circles
-    intro: "Please dress in formal attire in our wedding colors. Kindly avoid casual clothes, casual shoes and white-colored attire.", // "" = none
+    intro: "We would love to see you in our wedding colors: terracotta, champagne, ivory and bronze. Kindly avoid white, as it is reserved for the bride.", // "" = none
     showGroups: true, // the dress groups (all start closed; tap to open)
     groups: [
       {
-        title: "Secondary Sponsors",
-        gentlemen: "Beige or sand-toned suits, white dress shirt, brown accessories and brown leather shoes",
-        ladies: "Formal floor-length satin gowns in taupe, champagne, nude and ivory cream",
-        colors: ["#A88B7A", "#D8C3A5", "#E3C9B5", "#F3EAD9"],
-        image: "/images/details/secondary-sponsors.webp",
+        title: "Principal Sponsors",
+        gentlemen: "Barong Tagalog or a suit in champagne or beige, dark slacks and leather shoes",
+        ladies: "Formal floor-length gowns in champagne, warm beige or antique bronze",
+        colors: ["#E8D2B8", "#D9BFA3", "#A77B54"],
+        image: "",
         hidden: false,
       },
       {
-        title: "Bridesmaids & Groomsmen",
-        gentlemen: "Champagne beige or warm sand suits, white shirt, chocolate brown necktie, matching pocket square and brown shoes",
-        ladies: "Floor-length chocolate brown or dark mocha gowns",
-        colors: ["#5C3A2E", "#835643", "#D8C3A5", "#E6D5BE"],
-        image: "/images/details/bridesmaid-groomsmen.webp",
+        title: "Entourage",
+        gentlemen: "Suits in warm beige or champagne with a terracotta necktie and brown leather shoes",
+        ladies: "Floor-length gowns in burnt terracotta or clay rose",
+        colors: ["#B65F3D", "#9A452D", "#D18A68", "#E8D2B8"],
+        image: "",
         hidden: false,
       },
       {
         title: "Guests",
-        gentlemen: "Semi-formal dress shirts, tailored trousers, or coordinated suit separates in complementary colors",
-        ladies: "Semi-formal dresses in peach, coral, teal, seafoam and warm sand",
-        colors: ["#F2B8A0", "#E8836B", "#4E8C88", "#A8D5C6", "#D9C2A0"],
-        image: "/images/details/guest.webp",
+        gentlemen: "Long-sleeved polo, barong or suit in neutral or earth tones, with slacks and closed shoes",
+        ladies: "Long or cocktail dresses in terracotta, clay rose, champagne, beige or bronze",
+        colors: ["#B65F3D", "#D18A68", "#E8D2B8", "#D9BFA3", "#A77B54"],
+        image: "",
         hidden: false,
       },
     ] as DressGroup[],
@@ -183,26 +180,64 @@ export const defaultWedding = {
   // label = heading on the site, ask = the "Will you be …?" text. e.g. { label: "Candle Sponsors", ask: "our candle sponsor" }
   customRoles: [] as CustomRole[],
   // the line under "The Entourage" heading: the two families' surnames ("" = none)
-  entourageFamilies: "",
+  entourageFamilies: "Tiamzon & Sapuay",
   // The approved Entourage. The "Invites" tab of the Google Sheet (lib/content.ts) wins as soon as it has anyone in it;
   // while it is empty, this list is shown. Principal Sponsors: one person per line, Ninong (gentlemen, left) and Ninang (ladies, right); a Ninong followed
   // by a Ninang share a row as a couple, anyone else sits alone on their own side. Order = the printed entourage.
   invites: [
-    { name: "Randy J. Legaspi", nickname: "", role: "Ninong", status: "approved" },
-    { name: "Armida K. Dizon", nickname: "", role: "Ninang", status: "approved" },
-    { name: "Charisma T. Que", nickname: "", role: "Candle Sponsor", status: "approved" },
-    { name: "Jommel B. Cenisan", nickname: "", role: "Candle Sponsor", status: "approved" },
-    { name: "Gerald Paragas", nickname: "", role: "Veil Sponsor", status: "approved" },
-    { name: "Marvic Aquino", nickname: "", role: "Cord Sponsor", status: "approved" },
-    { name: "Grace T. Dela Cruz", nickname: "", role: "Cord Sponsor", status: "approved" },
-    { name: "John Paul Ubando", nickname: "", role: "Best Man", status: "approved" },
-    { name: "Greseny T. Dela Cruz", nickname: "", role: "Matron of Honor", status: "approved" },
-    { name: "Harold Karl Balolong", nickname: "", role: "Groomsman", status: "approved" },
-    { name: "Trisha Mae B. Tamayo", nickname: "", role: "Bridesmaid", status: "approved" },
-    { name: "Geraldine Mae B. Tamayo", nickname: "", role: "Bridesmaid", status: "approved" },
-    { name: "Angel Mae B. Tamayo", nickname: "", role: "Bridesmaid", status: "approved" },
-    { name: "Alayssa Mae B. Tamayo", nickname: "", role: "Bridesmaid", status: "approved" },
-    { name: "Chen Chen T. Calzo", nickname: "", role: "Bridesmaid", status: "approved" },
+    { name: "Mr. Willie C. Tiamzon", nickname: "", role: "Father of the Bride", status: "approved" },
+    { name: "Mrs. Epifania C. Tiamzon", nickname: "", role: "Mother of the Bride", status: "approved" },
+    { name: "Mr. Bonifacio M. Sapuay", nickname: "", role: "Father of the Groom", status: "approved" },
+    { name: "Mrs. Jeraldine T. Sapuay", nickname: "", role: "Mother of the Groom", status: "approved" },
+    { name: "Hon. Genaro \"Aro\" Mendoza", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Mrs. Isabel Fe V. Venzon", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Rolly Ferdinand Basco", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Ms. Evangeline D. Torres", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Hon. Henry De Leon", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Mrs. Lorena T. Manalo", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Allan R. Gatpolintan", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Mrs. Rosemarie O. Mata", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Romeo C. Capili", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Ms. Clemen T. Tiamzon", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Junjun P. Lugay", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Mrs. Theresa Martinez", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Joel M. Teofilo", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Mrs. Florence T. Teofilo", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Prudencio M. Teofilo Jr.", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Mrs. Cenayda B. Teofilo", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Rogelio Doton", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Mrs. Perlita M. Sapuay", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Jerry Dicipulo", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Mrs. Precy V. Bareng", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Fernando Sandoval", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Ms. Jennipin S. Longga", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Norberto Marcos Jr.", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Mrs. Bella Membrillos", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Manuel Barrocan", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Ms. Juliet Manuel", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Chito Corpus", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Mrs. Mary Valdez", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Jose Pepito Mendoza", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Hon. Riza Eugenio-Joaquin", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Jeric Ryan T. Sapuay", nickname: "", role: "Best Man", status: "approved" },
+    { name: "Mileyvonne Tiamzon", nickname: "", role: "Maid of Honor", status: "approved" },
+    { name: "Rhonnel Ayuro", nickname: "", role: "Groomsman", status: "approved" },
+    { name: "Junah Myka B. Teofilo", nickname: "", role: "Bridesmaid", status: "approved" },
+    { name: "Rea Reign S. Laxamana", nickname: "", role: "Bridesmaid", status: "approved" },
+    { name: "Jerlyn T. Sapuay", nickname: "", role: "Candle Sponsor", status: "approved" },
+    { name: "Karl Daven P. Andres", nickname: "", role: "Candle Sponsor", status: "approved" },
+    { name: "Paulyn Mitch D. Sapongay", nickname: "", role: "Veil Sponsor", status: "approved" },
+    { name: "Hubert D. Marcos", nickname: "", role: "Veil Sponsor", status: "approved" },
+    { name: "Portia Mae P. Romero", nickname: "", role: "Cord Sponsor", status: "approved" },
+    { name: "Jerson T. Sapuay", nickname: "", role: "Cord Sponsor", status: "approved" },
+    { name: "Miguel Karlos C. Tiamzon", nickname: "", role: "Coin Bearer", status: "approved" },
+    { name: "Ashton Cervelo T. Tiamzon", nickname: "", role: "Ring Bearer", status: "approved" },
+    { name: "Sean Timothy M. Sapuay", nickname: "", role: "Bible Bearer", status: "approved" },
+    { name: "Cassandra Elisse S. Tiamzon", nickname: "", role: "Flower Girl", status: "approved" },
+    { name: "Stella Anastasia T. Tiamzon", nickname: "", role: "Flower Girl", status: "approved" },
+    { name: "Ashtrid Elysse T. Tiamzon", nickname: "", role: "Flower Girl", status: "approved" },
+    { name: "Arianna Gabrielle D. Tiamzon", nickname: "", role: "Flower Girl", status: "approved" },
+    { name: "Faith Gabrielle D. Barrocan", nickname: "", role: "Flower Girl", status: "approved" },
   ] as Invite[],
   // Shown under the Entourage, each person with their part (not personal invites: some also have a role above).
   crew: [] as CrewGroup[],
@@ -211,10 +246,10 @@ export const defaultWedding = {
     "We invite you to join us as we receive the blessing of God on our marriage and share the joy of this beautiful beginning of our life together.",
 
   rsvp: {
-    deadline: "February 20, 2027",
+    deadline: "December 26, 2026",
     // "A note on guests"
     message:
-      "Our wedding is strictly by invitation, and a plus one is by invitation only. Kindly confirm your attendance through this website on or before February 20, 2027. For questions, please reach out to Ivanne or Claudine.",
+      "Our wedding is strictly by invitation, and a plus one is by invitation only. Kindly confirm your attendance through this website on or before December 26, 2026. For questions, please reach out to Bhon or Kristine.",
     maxGuests: 1,
     // "input": guests type their own name. "search": guests find their name in the guest list below
     // (encoded in the dashboard) and confirm pax, phone number and message. The list never reaches the browser.
@@ -238,17 +273,16 @@ export const defaultWedding = {
     intro: "A few notes to help everyone enjoy our celebration.",
     photos: [
       "/images/portrait/couples%20(20).webp", "/images/portrait/couples%20(24).webp",
-      "/images/portrait/couples%20(28).webp", "/images/portrait/couples%20(32).webp",
+      "/images/portrait/couples%20(21).webp", "/images/portrait/couples%20(23).webp",
     ] as string[],
     items: [
-      { title: "Unplugged Ceremony", text: "We kindly ask for minimal photography during the ceremony, and please avoid blocking our official photographers. Feel free to take pictures after the vows and share them with #IvAndClaudineWedding." },
-      { title: "Strictly Formal", text: "Please come in formal attire in our wedding colors. No casual clothes, no casual shoes, and kindly avoid white-colored attire." },
-      { title: "Arrival", text: "Kindly arrive at the cathedral by 8:30 AM. The wedding ceremony begins at 9:00 AM." },
-      { title: "Reception", text: "After the ceremony, join us at The Village Royale for lunch, laughter and dancing." },
+      { title: "Unplugged Ceremony", text: "We kindly ask for minimal photography during the ceremony, and please avoid blocking our official photographers. Feel free to take pictures after the vows." },
+      { title: "Formal Attire", text: "Please come in formal attire in our wedding colors: terracotta, champagne, ivory and bronze. Kindly avoid white-colored attire." },
+      { title: "Arrival", text: "Kindly arrive at Casa Alva by 4:00 PM. The wedding ceremony begins at 4:30 PM." },
+      { title: "Reception", text: "The reception follows right after the ceremony at Casa Alva. Join us for dinner, laughter and dancing." },
       { title: "Seating", text: "All guests will have assigned seats. Kindly follow your assigned seat — our ushers will be happy to help you." },
       { title: "Plus One", text: "Our wedding is strictly by invitation. A plus one is by invitation only." },
-      { title: "Parking", text: "Parking is available at both the cathedral and the reception venue." },
-      { title: "RSVP", text: "Kindly confirm your attendance through our website on or before February 20, 2027." },
+      { title: "RSVP", text: "Kindly confirm your attendance through our website on or before December 26, 2026." },
     ] as { title: string; text: string }[],
   },
 
@@ -323,8 +357,8 @@ export const defaultWedding = {
     showTime: true,
     showVenue: true,
     // lower part of the card (seen while it is drawn out, and when it pops up on "View Invitation")
-    cardNote: "Reception to follow at", // the church is named above it on the card; the resort below
-    showReception: true,
+    cardNote: "Reception to follow", // the venue (ceremony & reception) is named above it on the card
+    showReception: false, // the reception is at the same venue as the ceremony
     cardClosing: "We can't wait to celebrate with you",
     showHashtag: true,
     button: "View Invitation",
@@ -332,9 +366,10 @@ export const defaultWedding = {
     countText: "to go", // "48 days to go"
     todayText: "Today is the day",
     // handwritten captions on the 12 collage prints (only the polaroids — 1, 3, 5, 7, 8, 10, 12 — show one)
-    captions: ["first chapter", "", "you & me", "", "forever", "", "us, always", "", "", "♡", "", "03 · 20 · 27"] as string[],
-    bouquet: "/decoration/corner-deco.webp", // transparent image over an envelope corner; "" = none (see BOUQUETS in lib/opening.ts)
+    captions: ["first chapter", "", "you & me", "", "forever", "", "us, always", "", "", "♡", "", "01 · 09 · 27"] as string[],
+    bouquet: "/decoration/flower-deco.webp", // transparent image over an envelope corner; "" = none (see BOUQUETS in lib/opening.ts)
     bouquetSide: "left" as "left" | "right",
+    liner: "/images/details/envelope-liner.webp", // printed paper inside the envelope and its flap; "" = the drawn stripes & peonies
     seal: "/monogram/seal.webp", // wax seal picture (cracks in two on opening); "" = the drawn seal in the envelope colours
     dust: true, // floating golden specks
     colors: {} as Record<string, string>, // envelope / liner / seal colours, see lib/opening.ts ({} = original)
@@ -349,15 +384,15 @@ export const defaultWedding = {
       ceremony: { d: "/images/ceremony-d.webp" },
       reception: { d: "/images/reception-d.webp" },
       stay: { m: "/images/portrait/couples%20(3).webp", d: "/images/landscape/couples%20(3).webp" },
-      dresscode: { m: "/images/portrait/couples%20(46).webp", d: "/images/portrait/couples%20(46).webp" },
-      entourage: { m: "/images/entourage-m.webp", d: "/images/entourage-d.webp" },
+      dresscode: { m: "/images/portrait/couples%20(13).webp", d: "/images/portrait/couples%20(13).webp" },
+      entourage: { m: "/images/portrait/couples%20(25).webp", d: "/images/portrait/couples%20(25).webp" },
       rsvp: { m: "/images/rsvp-m.webp", d: "/images/rsvp-d.webp" },
       thanks: { m: "/images/thanks-m.webp", d: "/images/thanks-d.webp" },
       card: { d: "/images/landscape/couples%20(13).webp" },
       // photos fanned out of the envelope, either side of the card (opening screen)
       envLeft: { m: "/images/portrait/couples%20(13).webp" },
       envRight: { m: "/images/portrait/couples%20(15).webp" },
-      envCenter: { m: "/images/portrait/couples%20(6).webp" },
+      envCenter: { m: "/images/portrait/couples%20(25).webp" },
     } as Record<PhotoSlotKey, PhotoSlot>,
     // Save the Date top photo on phones: crossfades through these portrait photos (empty = use the slot above)
     savedateSlides: [

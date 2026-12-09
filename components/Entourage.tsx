@@ -148,6 +148,9 @@ export default function Entourage() {
           {crew.map((c) => <Crew key={c.title} title={c.title} people={c.people} />)}
         </div>
       </div>
+      <div className="ent-foot" aria-hidden>
+        <img src="/images/entourage-footer.webp" alt="" width={2800} height={560} loading="lazy" decoding="async" />
+      </div>
     </section>
   );
 }

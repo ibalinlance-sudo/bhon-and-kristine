@@ -182,7 +182,7 @@ export default function IntroScene({ stage, onOpen, onView }: { stage: Stage; gu
 
         <button ref={envRef} className={`env ${sidePhotos.some(([side]) => side === "c") ? "env-3" : ""}`} onClick={onOpen} aria-label="Open the invitation">
           <span className="env-shadow" />
-          <span className="env-back"><EnvelopeLiner id="back" p={pal} /></span>
+          <span className="env-back"><EnvelopeLiner id="back" p={pal} src={o.liner} /></span>
 
           {/* photos tucked in behind the card; they fan out to the left and right once it is drawn out */}
           <span className="env-card-wrap">
@@ -245,7 +245,7 @@ export default function IntroScene({ stage, onOpen, onView }: { stage: Stage; gu
 
           <span className="env-flap">
             <span className="flap-out"><FlapOuter p={pal} /></span>
-            <span className="flap-in"><FlapInner p={pal} /></span>
+            <span className="flap-in"><FlapInner p={pal} src={o.liner} /></span>
           </span>
 
           {/* bouquet tucked over a bottom corner (mirrored for the right corner) */}
@@ -309,7 +309,7 @@ function Flourish({ sprig }: { sprig?: boolean }) {
 /* ───────── envelope artwork (SVG) ───────── */
 // Matte envelope, striped liner with line-drawn peonies, wax seal. Colours come from the dashboard (lib/opening.ts).
 
-const SHADOW = "#3f311c";
+const SHADOW = "#432418";
 type P = { p: OpeningPalette };
 
 // matte paper: fine tooth + soft mottling, multiplied over the flat colour
@@ -410,11 +410,11 @@ function FlapOuter({ p }: P) {
   );
 }
 
-function FlapInner({ p }: P) {
+function FlapInner({ p, src }: P & { src?: string }) {
   const d = "M0 240 L600 240 L600 236 C 496 168, 386 82, 330 36 Q300 10 270 36 C 214 82, 104 168, 0 236 Z";
   return (
     <svg className="env-svg flap-svg" viewBox="0 0 600 240" preserveAspectRatio="none" aria-hidden>
-      <defs><LinerPattern id="flapin" p={p} /></defs>
+      <defs><LinerPattern id="flapin" p={p} src={src} w={600} h={240} /></defs>
       <path d={d} fill={p.env} />
       {/* liner sits inside an olive border, like a lined envelope */}
       <path d={d} fill="url(#liner-flapin)" transform="translate(300 240) scale(.9) translate(-300 -240)" />
@@ -460,7 +460,14 @@ function Peony({ x, y, s = 1, rot = 0, p }: P & { x: number; y: number; s?: numb
   );
 }
 
-function LinerPattern({ id, p }: P & { id: string }) {
+// the liner: the couple's printed paper (opening.liner) filling the area, else the drawn stripes and peonies
+function LinerPattern({ id, p, src, w = 600, h = 414 }: P & { id: string; src?: string; w?: number; h?: number }) {
+  if (src) return (
+    <pattern id={`liner-${id}`} width={w} height={h} patternUnits="userSpaceOnUse">
+      <rect width={w} height={h} fill={p.stripe2} />
+      <image href={src} width={w} height={h} preserveAspectRatio="xMidYMid slice" />
+    </pattern>
+  );
   return (
     <>
       <pattern id={`linerstripes-${id}`} width="44" height="44" patternUnits="userSpaceOnUse">
@@ -488,10 +495,10 @@ function LinerPattern({ id, p }: P & { id: string }) {
   );
 }
 
-function EnvelopeLiner({ id, p }: P & { id: string }) {
+function EnvelopeLiner({ id, p, src }: P & { id: string; src?: string }) {
   return (
     <svg className="env-svg" viewBox="0 0 600 414" preserveAspectRatio="none" aria-hidden>
-      <defs><LinerPattern id={id} p={p} /></defs>
+      <defs><LinerPattern id={id} p={p} src={src} /></defs>
       <rect width="600" height="414" rx="5" fill={p.env} />
       <rect x="22" y="20" width="556" height="394" rx="3" fill={`url(#liner-${id})`} />
     </svg>
@@ -523,7 +530,7 @@ function WaxSeal({ id, p }: P & { id: string }) {
           <stop offset="0" stopColor={p.waxIn1} /><stop offset="1" stopColor={p.waxIn2} />
         </radialGradient>
         <filter id={`waxShadow-${id}`} x="-30%" y="-30%" width="160%" height="160%">
-          <feDropShadow dx="1" dy="4" stdDeviation="3.5" floodColor="#352814" floodOpacity=".55" />
+          <feDropShadow dx="1" dy="4" stdDeviation="3.5" floodColor="#391b10" floodOpacity=".55" />
         </filter>
       </defs>
       {/* irregular poured-wax edge */}
@@ -531,8 +538,8 @@ function WaxSeal({ id, p }: P & { id: string }) {
         d="M60 4 C 74 3, 82 9, 92 12 C 104 16, 109 26, 113 37 C 118 48, 116 58, 117 68 C 118 82, 111 92, 102 101 C 93 110, 82 115, 68 116 C 55 118, 44 117, 33 111 C 21 105, 12 97, 7 85 C 2 73, 3 62, 4 51 C 5 39, 10 27, 19 19 C 29 10, 44 5, 60 4 Z" />
       {/* stamped recess */}
       <circle cx="60" cy="60" r="38" fill={`url(#waxInner-${id})`} />
-      <circle cx="60" cy="60" r="38" fill="none" stroke="#3f311c" strokeOpacity=".5" strokeWidth="2" />
-      <circle cx="60" cy="60" r="40.5" fill="none" stroke="#d2a26f" strokeOpacity=".32" strokeWidth="1.5" />
+      <circle cx="60" cy="60" r="38" fill="none" stroke="#432418" strokeOpacity=".5" strokeWidth="2" />
+      <circle cx="60" cy="60" r="40.5" fill="none" stroke="#dba366" strokeOpacity=".32" strokeWidth="1.5" />
       {/* glossy highlight */}
       <ellipse cx="40" cy="30" rx="16" ry="7" fill="#fff" fillOpacity=".16" transform="rotate(-30 40 30)" />
     </svg>

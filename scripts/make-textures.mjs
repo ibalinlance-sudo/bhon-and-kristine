@@ -33,7 +33,7 @@ function paper(size, base) {
 }
 
 fs.mkdirSync('public/textures', { recursive: true });
-// deep cocoa (#835643); file name kept from the template
-await linen(512, [131, 86, 67]).webp({ quality: 82 }).toFile('public/textures/linen-burgundy.webp');
-await paper(320, [248, 244, 236]).webp({ quality: 85 }).toFile('public/textures/photo-paper.webp');
+// deep terracotta (#9A452D); file name kept from the template
+await linen(512, [154, 69, 45]).webp({ quality: 82 }).toFile('public/textures/linen-burgundy.webp');
+await paper(320, [250, 243, 233]).webp({ quality: 85 }).toFile('public/textures/photo-paper.webp');
 for (const f of fs.readdirSync('public/textures')) console.log(f, Math.round(fs.statSync('public/textures/' + f).size / 1024) + 'K');

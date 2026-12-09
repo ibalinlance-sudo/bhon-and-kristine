@@ -5,6 +5,7 @@ import Photo from "./Photo";
 import { useWedding } from "./WeddingProvider";
 import { IconCalendar } from "./Icons";
 import { defaultWedding } from "@/lib/wedding";
+import SectionDeco from "./SectionDeco";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const DOW = ["S", "M", "T", "W", "T", "F", "S"];
@@ -40,7 +41,7 @@ export default function SaveTheDate() {
   const alt = `${wedding.groom} and ${wedding.bride}`;
 
   return (
-    <section id="save-the-date" className={`savedate ${slides.length ? "has-slides" : ""}`}>
+    <section id="save-the-date" className={`savedate has-deco ${slides.length ? "has-slides" : ""}`}>
       <div className="sd-photo">
         <div className="bg-photo sd-static"><Photo name="savedate" alt={alt} /></div>
         {slides.length > 0 && (
@@ -54,6 +55,7 @@ export default function SaveTheDate() {
         <div className="shade" />
       </div>
 
+      <SectionDeco spots={["bl", "br"]} frame={false} />
       <div className="sd-card reveal">
         <div className="sd-paper">
           <p className="sd-title">Save the Date</p>

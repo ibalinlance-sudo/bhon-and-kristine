@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useWedding } from "./WeddingProvider";
 import Photo from "./Photo";
 import { IconChevron } from "./Icons";
+import SectionDeco from "./SectionDeco";
 
 // Bold every "Semi formal / Formal" (any case/spacing) so the attire stands out.
 function highlightAttire(text: string) {
@@ -30,7 +31,8 @@ export default function DressCode() {
           {dc.subtitle && <p className="dress-sub">{dc.subtitle}</p>}
         </div>
       </div>
-      <div className="section dress-body" style={{ paddingTop: 30 }}>
+      <div className="section dress-body has-deco" style={{ paddingTop: 30 }}>
+        <SectionDeco spots={["bl", "br"]} frame={false} />
         {dc.showGuide !== false && dc.guideImage && (
           <figure className="dress-guide reveal d1">
             <img src={dc.guideImage} alt="Guest attire guide in the wedding colors" loading="lazy" decoding="async" />

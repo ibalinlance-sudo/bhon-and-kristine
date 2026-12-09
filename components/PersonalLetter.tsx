@@ -5,6 +5,7 @@ import { slotOf, statusOf, type Group } from "@/lib/entourage";
 import { useWedding } from "./WeddingProvider";
 import Monogram from "./Monogram";
 import LetterMessage from "./LetterMessage";
+import SectionDeco from "./SectionDeco";
 
 type NoteKey = keyof Wedding["letter"]["notes"];
 const NOTE_FOR: Record<Group, NoteKey> = {
@@ -57,7 +58,8 @@ export default function PersonalLetter() {
   };
 
   return (
-    <section id="letter" className="section sec-ivory grain">
+    <section id="letter" className="section sec-ivory grain has-deco">
+      <SectionDeco spots={["tl", "br"]} />
       <article className="letter reveal in">
         <Monogram />
         <p className="letter-hello">Dear {nick},</p>

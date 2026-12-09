@@ -1,12 +1,14 @@
 "use client";
 import { useWedding } from "./WeddingProvider";
 import Monogram from "./Monogram";
+import SectionDeco from "./SectionDeco";
 
 /** "With Grateful Hearts": a framed card with the monogram, the couple's full names, a flourish and the message. */
 export default function Invitation() {
   const wedding = useWedding();
   return (
-    <section id="invitation" className="invite center">
+    <section id="invitation" className="invite center has-deco">
+      <SectionDeco spots={["tr", "bl"]} frame={false} />
       <div className="invite-card narrow reveal">
         <span className="invite-mono" aria-hidden><Monogram /></span>
         <p className="eyebrow">With Grateful Hearts</p>
